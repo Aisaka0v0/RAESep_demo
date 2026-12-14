@@ -20,7 +20,7 @@ const tracks=[
  ['audiosep32','AudioSep','#a8782e','#fff6e5'],['r0','Acoustic AE · R0','#c56a7f','#fff1f4'],
  ['r1','Distilled AE · R1','#7773ad','#f1f0fa'],['full','RAESep','#267ca9','#e5f4fb'],['full_cfg5','RAESep · CFG 5','#275c91','#e7f1fa']
 ];
-const sceneIcons=['glass','bird','drop','ball','truck','book'];
+const sceneIcons=['ball','book','drop','bird'];
 let scene=0,selected=0,position=0,playing=false,version=0;
 const players=tracks.map(()=>new Audio());
 const rows=[],tabs=[];
@@ -87,7 +87,7 @@ function show(n){
   setPosition(0);$('error').textContent='';
   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===scene)));
   $('query').textContent=e().query;
-  $('count').textContent='Target query   /   '+String(scene+1).padStart(2,'0')+' of 06';
+  $('count').textContent='Target query   /   '+String(scene+1).padStart(2,'0')+' of '+String(tabs.length).padStart(2,'0');
   players.forEach((a,k)=>{a.preload='metadata';a.src=e().tracks[tracks[k][0]].src});
   update();draw()
 }

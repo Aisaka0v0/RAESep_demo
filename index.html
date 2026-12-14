@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RAESep · Audio examples</title>
-<meta name="description" content="Compare natural-language target sound extraction on six Clotho mixtures. All seven tracks share a timeline.">
+<meta name="description" content="Compare natural-language target sound extraction on four Clotho mixtures. All seven tracks share a timeline.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script defer src="tracks.js"></script><script defer src="player.js"></script>
@@ -40,11 +40,11 @@
 <p>RAESep learns an audio representation for extracting sounds from natural-language queries. Its autoencoder represents 32 kHz audio at 12.5 frames per second. A flow-matching separator predicts the target in this space, and the decoder converts it back to sound.</p>
 <p>The three autoencoders share the same architecture. <strong>R0</strong> learns to reconstruct audio. <strong>R1</strong> also learns from a pretrained audio encoder. <strong>RAESep</strong> adds caption alignment and an auxiliary extraction task during autoencoder training.</p></div>
 <div><h2>Listening protocol</h2>
-<p>The reference is the isolated target at its level in the mixture. The other recording is mixed at equal power. All seven tracks in a scene use one common playback gain to prevent clipping.</p>
+<p>We selected these clips to illustrate successful extractions. The reference is the isolated target at its level in the mixture. The other recording is mixed at equal power. All seven tracks in a scene use one common playback gain to prevent clipping.</p>
 <p><a href="https://github.com/Audio-AGI/AudioSep" rel="noreferrer">AudioSep</a> uses its original 32 kHz checkpoint. The R0, R1 and RAESep separators use ten Euler steps. The last track adds classifier-free guidance (CFG) at scale 5, starting from the same noise.</p></div>
 </section>
 <section id="credits"><h2>Audio credits</h2>
-<p>Six illustrative examples from the <a href="https://zenodo.org/records/4783391">Clotho v2.1</a> evaluation split. Queries are the original captions and may describe events outside the central ten seconds. These examples are for non-commercial research. Caption credits go to the Audio Research Group at Tampere University, K. Drossos, S. Lipping and T. Virtanen. <a href="Clotho-LICENSE.txt">Full caption copyright notice</a>.</p>
+<p>Four examples from the <a href="https://zenodo.org/records/4783391">Clotho v2.1</a> evaluation split. Queries are the original captions and may describe events outside the central ten seconds. These examples are for non-commercial research. Caption credits go to the Audio Research Group at Tampere University, K. Drossos, S. Lipping and T. Virtanen. <a href="Clotho-LICENSE.txt">Full caption copyright notice</a>.</p>
 <details><summary>Original recordings on Freesound · CC0</summary><div id="sources"></div></details>
 </section>
 </main><footer class="wrap"><span>RAESep</span><a href="#compare">Back to examples ↑</a></footer>
